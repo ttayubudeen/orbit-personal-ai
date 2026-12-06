@@ -30,6 +30,18 @@ export default {
     }
 
     const url = new URL(request.url);
+    if (url.pathname === "/") {
+      return Response.json(
+        {
+          name: "ORBIT API",
+          status: "running",
+          backend: "Cloudflare Workers",
+          database: "Neon PostgreSQL",
+          endpoints: ["/health", "/db-check"]
+        },
+        { headers }
+      );
+    }
 
     if (url.pathname === "/health") {
       return Response.json(
