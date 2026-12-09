@@ -994,7 +994,7 @@ def generate_with_groq(
             response = groq_client.chat.completions.create(
                 model=model,
                 messages=messages,
-                tools=get_openai_tools(),
+                tools=get_groq_tools(),
                 tool_choice="auto",
             )
 
