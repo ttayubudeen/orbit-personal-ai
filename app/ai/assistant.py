@@ -704,9 +704,16 @@ def generate_with_gemini(
 
     gemini_tools = get_gemini_tools()
 
+    thinking_config = (
+        types.ThinkingConfig(thinking_level="LOW")
+        if model == "gemini-4-hydrogen"
+        else None
+    )
+
     config = types.GenerateContentConfig(
         system_instruction=SYSTEM_PROMPT,
         tools=[gemini_tools],
+        thinking_config=thinking_config,
         automatic_function_calling=types.AutomaticFunctionCallingConfig(
             disable=True
         ),
