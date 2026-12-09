@@ -34,6 +34,8 @@ def is_retryable_provider_error(error: Exception) -> bool:
 
     retryable_messages = [
         "429",
+        "413",
+        "tokens per minute",
         "rate limit",
         "rate_limit",
         "quota",
