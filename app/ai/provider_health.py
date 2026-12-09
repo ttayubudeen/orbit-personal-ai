@@ -12,7 +12,7 @@ class ModelHealth:
 # COOLDOWN CONFIGURATION
 # ============================================================
 
-BASE_COOLDOWN_SECONDS = 60 * 30
+BASE_COOLDOWN_SECONDS = 60 * 2
 
 MAX_COOLDOWN_SECONDS = 60 * 60 * 6  # 6 hours
 
