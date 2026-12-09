@@ -171,7 +171,6 @@ MODEL_PRIORITY = [
     ("OpenAI", "gpt-6-luna"),
 ]
 
-OPENAI_MODEL = "gpt-6-luna"
 
 
 
@@ -1025,7 +1024,6 @@ def generate_with_groq(
             )
             raise
 
-
 # ============================================================
 # OPENAI
 # ============================================================
@@ -1034,6 +1032,7 @@ def generate_with_openai(
     db,
     user_id: str,
     conversation_messages: list,
+    model: str,
 ):
 
     print("USING OPENAI")
@@ -1072,7 +1071,7 @@ def generate_with_openai(
 
     try:
         response = openai_client.responses.create(
-            model=OPENAI_MODEL,
+            model=model,
             input=messages,
             tools=get_openai_tools(),
         )
@@ -1081,7 +1080,7 @@ def generate_with_openai(
             db=db,
             user_id=user_id,
             provider="OpenAI",
-            model=OPENAI_MODEL,
+            model=model,
             usage=getattr(response, "usage", None),
             success=True,
         )
@@ -1091,7 +1090,7 @@ def generate_with_openai(
             db=db,
             user_id=user_id,
             provider="OpenAI",
-            model=OPENAI_MODEL,
+            model=model,
             usage=None,
             success=False,
         )
@@ -1142,7 +1141,7 @@ def generate_with_openai(
 
         try:
             response = openai_client.responses.create(
-                model=OPENAI_MODEL,
+                model=model,
                 previous_response_id=response.id,
                 input=tool_outputs,
                 tools=get_openai_tools(),
@@ -1245,6 +1244,7 @@ def generate_response(
                 db=db,
                 user_id=user_id,
                 conversation_messages=conversation_messages,
+                model=model,
             )
 
         raise ValueError(
