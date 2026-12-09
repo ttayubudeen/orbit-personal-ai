@@ -168,10 +168,10 @@ MODEL_PRIORITY = [
     ("Gemini", "gemini-3.5-flash-lite"), # 6. Fast, high-quota Gemini fallback
     ("Gemini", "gemini-3.1-flash-lite"), # 7. Extra Gemini quota bucket
     ("Groq",   "openai/gpt-oss-20b"),  
-    ("OpenAI", "gpt-5.6-luna"),
+    ("OpenAI", "gpt-6-luna"),
 ]
 
-OPENAI_MODEL = "gpt-5.6-luna"
+OPENAI_MODEL = "gpt-6-luna"
 
 
 
