@@ -161,7 +161,7 @@ openai_client = (
 
 MODEL_PRIORITY = [
     ("Gemini", "gemini-4-hydrogen"),     # 1. Best overall intelligence & conversational quality
-    ("Gemini", "gemini-3.8-flash"),      # 2. Fast, smart, great instruction following
+#    ("Gemini", "gemini-3.8-flash"),      # 2. Fast, smart, great instruction following
     ("Groq",   "openai/gpt-oss-120b"),   # 3. Best open-weight model + ultra-fast Groq speed
     ("Gemini", "gemini-3.6-flash"),      # 4. Strong fallback (note: retires Jan 28, 2027)
     ("Groq",   "qwen/qwen3.8-27b"),      # 5. Great reasoning & multilingual chat
